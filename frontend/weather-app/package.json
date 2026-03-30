@@ -19,7 +19,9 @@
     "eject": "react-scripts eject",
     "test": "react-scripts test",
     "test:watch": "react-scripts test --watch",
-    "test:coverage": "react-scripts test --coverage"
+    "test:coverage": "react-scripts test --coverage",
+    "lint": "eslint src/",
+    "lint:fix": "eslint src/ --fix"
   },
   "eslintConfig": {
     "extends": [
@@ -39,11 +41,11 @@
       "last 1 safari version"
     ]
   },
- "jest": {
-  "moduleNameMapper": {
-    "^axios$": "<rootDir>/src/__mocks__/axios.js",
-    "\\.(css|less|scss|sass)$": "identity-obj-proxy"
-  },
+  "jest": {
+    "moduleNameMapper": {
+      "^axios$": "<rootDir>/src/__mocks__/axios.js",
+      "\\.(css|less|scss|sass)$": "identity-obj-proxy"
+    },
     "collectCoverageFrom": [
       "src/**/*.{js,jsx}",
       "!src/**/*.test.{js,jsx}",
@@ -55,6 +57,7 @@
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.1",
+    "eslint": "^8.57.1",
     "identity-obj-proxy": "^3.0.0"
   }
 }

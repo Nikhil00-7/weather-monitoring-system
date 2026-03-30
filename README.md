@@ -64,24 +64,58 @@ Auto Scaling Policies
 - Infrastructure as Code: Terraform
 
 
-##  CI/CD Pipeline Details
+## CI/CD Pipeline Details
 
-Steps in the Jenkins pipeline:
+### Pipeline Steps:
 
-- Checkout code from GitHub
+1. **Checkout code from GitHub**
+   - Clones the repository from main branch
 
-- Install dependencies (npm for frontend, pip for backend)
+2. **Install dependencies**
+   - Frontend: npm packages using `npm ci --prefer-offline`
+   - Backend: Python virtual environment with pip dependencies
 
-- Run tests (pytest, frontend tests)
+3. **Run tests with code quality checks**
+   - **Frontend**: ESLint for code quality + unit tests
+   - **Backend**: Pylint for code quality + pytest for unit tests
+   - Parallel execution for faster feedback
 
-- Build artifacts and Docker images
+4. **Build artifacts and Docker images**
+   - Frontend: Production build archived as zip
+   - Backend: Docker image with build number and commit labels
 
-- Push images to Docker Hub
+5. **Docker image security scan**
+   - Trivy vulnerability scanning for HIGH and CRITICAL issues
+   - Ensures secure container images before deployment
 
-- Apply Terraform to provision/update infrastructure
+6. **Push images to Docker Hub**
+   - Authenticated push to registry
 
-- Benefits: automated deployments, faster release cycle, less human error.
+7. **Apply Terraform to provision/update infrastructure**
+   - Provisions EC2 instances with remote state management
 
+8. **Deploy with Blue-Green strategy**
+   - Zero-downtime deployment between blue/green environments
+   - Health checks and smoke testing before traffic switch
+   - Automatic rollback on deployment failure
+   - Preserves previous working version
+
+### Key Features Implemented:
+
+**Code Quality Checks** - ESLint (frontend) and Pylint (backend)  
+**Docker Image Scanning** - Trivy security vulnerability scanning  
+**Blue-Green Deployment** - Zero-downtime releases  
+**Automatic Rollback** - Failed deployments revert instantly  
+**Parallel Execution** - Faster build and test cycles  
+
+### Benefits:
+
+- **Automated deployments** - No manual intervention required
+- **Faster release cycle** - Parallel test execution reduces build time
+- **Reduced human error** - Consistent, repeatable process
+- **Improved code quality** - Automated linting catches issues early
+- **Enhanced security** - Container vulnerability scanning
+- **High availability** - Zero-downtime deployments with instant rollback
 
 ## Key Features 
 

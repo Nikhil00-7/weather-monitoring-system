@@ -23,5 +23,5 @@ variable "oac_name" {
 }
 variable "application" {
    type = string
-   default = "ai-weather-app"
+   default = "weather-app"
 }
